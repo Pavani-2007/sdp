@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Food Management</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    h2 { color: #14a800; }
+    table { border-collapse: collapse; margin-top: 20px; width: 60%; }
+    th, td { border: 1px solid #bbb; padding: 8px; text-align: left; }
+    th { background: #def; }
+    input[type="text"], input[type="number"], input[type="date"] { padding: 4px; margin: 2px 0; }
+    .food-form { margin-bottom: 16px; }
+    button { background: #14a800; color: #fff; border: none; padding: 6px 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  
+  <h2>Food Management System</h2>
+  <p style="text-shadow: 0px 0px 2px red; background-image: linear-gradient(to bottom, wheat,  yellow); font-size: larger;">Educate On The Importance Of Food Conservation</p>
+  <form class="food-form" onsubmit="addFood(event)">
+    <label>
+      Food Name:
+      <input type="text" id="foodName" required>
+    </label>
+    <label>
+      Quantity:
+      <input type="number" id="foodQty" min="1" required>
+    </label>
+    <label>
+      Expiration Date:
+      <input type="date" id="foodDate" required>
+    </label>
+    <button type="submit">Add Food</button>
+  </form>
+  
+  <table id="foodTable">
+    <thead>
+      <tr>
+        <th>Food Name</th>
+        <th>Quantity</th>
+        <th>Expiration Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Food items will appear here -->
+    </tbody>
+  </table>
+  
+  <script>
+    function addFood(e) {
+      e.preventDefault();
+      const name = document.getElementById('foodName').value;
+      const qty = document.getElementById('foodQty').value;
+      const date = document.getElementById('foodDate').value;
+      const table = document.getElementById('foodTable').getElementsByTagName('tbody')[0];
+      const newRow = table.insertRow();
+      newRow.insertCell(0).innerText = name;
+      newRow.insertCell(1).innerText = qty;
+      newRow.insertCell(2).innerText = date;
+      // Clear form inputs
+      document.getElementById('foodName').value = '';
+      document.getElementById('foodQty').value = '';
+      document.getElementById('foodDate').value = '';
+    }
+  </script>
+</body>
+</html>
